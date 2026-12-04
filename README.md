@@ -39,3 +39,8 @@ node --check domain.mjs
 - 기록은 지금 쓰는 브라우저에만 저장됩니다. 로그인, 권한 관리, 백업, MES·PLC 연결, 여러 사람이 함께 쓰는 기능은 아직 없습니다.
 - 실제 현장에서 쓰기 전에는 정상·불량 표본과 판정 기준, 시험 방법, MES 중복·정정 처리, 전력 측정 범위를 먼저 확인해야 합니다.
 
+
+
+## GitHub Pages 배포
+
+저장소의 `main` 브랜치에 변경이 올라오면 `.github/workflows/deploy-pages.yml`이 정적 앱을 배포합니다. GitHub 저장소 설정의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 지정해야 합니다. 공개 Pages URL은 `https://q135409-rgb.github.io/dmask-quality-alert-mvp/`입니다.
