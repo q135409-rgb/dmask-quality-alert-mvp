@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>D마스크 품질 알림 | 현장 시연 앱</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="D마스크 품질 알림 홈">
+          <span class="brand-mark">D</span>
+          <span><strong>D마스크</strong><small>품질 알림</small></span>
+        </a>
+        <div class="sidebar-label">현장 업무</div>
+        <nav class="nav-list" aria-label="주 메뉴">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>오늘 현황</button>
+          <button class="nav-item" data-view="alerts"><span class="nav-icon">◉</span>경보와 조치 <span class="nav-count" id="pending-count">1</span></button>
+          <button class="nav-item" data-view="lots"><span class="nav-icon">▤</span>LOT 검사</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-status"><span class="status-dot"></span><span>시연 데이터 사용 중</span></div>
+          <p>처음 들어 있는 숫자는 교육용 예시예요.<br />실제 설비와는 아직 연결하지 않았습니다.</p>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs">제조AI 스마트공장 <span>/</span> <strong id="crumb-current">오늘 현황</strong></div>
+          <div class="topbar-right"><span class="demo-pill"><i></i> 숫자는 교육용 예시</span><button class="avatar" title="현장반장 화면">반</button></div>
+        </header>
+
+        <section class="page active" id="view-dashboard">
+          <div class="page-heading">
+            <div><div class="eyebrow">KF94 마스크 생산 현황</div><h1>오늘 현황</h1><p>성형 공정 경보를 살펴보고, LOT별 검사 결과를 확인해 주세요.</p></div>
+            <label class="period-select">어느 기간을 볼까요? <select id="period-select" aria-label="조회 기간"><option value="all">최근 3개월</option><option value="2026-11">2026년 11월</option><option value="2026-10">2026년 10월</option><option value="2026-09">2026년 9월</option></select></label>
+          </div>
+          <div class="alert-banner"><div class="banner-icon">!</div><div><strong id="alert-banner-title">확인할 경보가 1건 있어요</strong><p id="alert-banner-copy">성형기 2호기, LOT D03-LOT-2부터 살펴봐 주세요.</p></div><button class="text-button" data-go="alerts">경보 보기</button></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-label">총 생산량 <span class="help-dot" title="선택한 기간에 만든 전체 수량입니다.">?</span></div><div class="metric-value" id="kpi-produced">3,000,000<span>개</span></div><div class="metric-foot"><span class="metric-icon blue">▤</span>선택한 기간 합계</div></article>
+            <article class="metric-card"><div class="metric-label">첫 검사 불량률 <span class="help-dot" title="첫 검사에서 불량으로 나온 수량을 전체 생산량으로 나눈 값입니다.">?</span></div><div class="metric-value" id="kpi-rate">5.00<span>%</span></div><div class="metric-foot"><span class="metric-icon coral">↗</span><span id="kpi-defect">첫 검사 불량 150,000개</span></div></article>
+            <article class="metric-card"><div class="metric-label">성형기 경보 <span class="help-dot" title="화면에 표시한 교육용 경보 수입니다.">?</span></div><div class="metric-value" id="kpi-alerts">1<span>건</span></div><div class="metric-foot"><span class="metric-icon amber">◉</span>아직 조치하지 않은 경보 <b id="kpi-pending">1건</b></div></article>
+            <article class="metric-card"><div class="metric-label">제품 1개당 성형 전력 <span class="help-dot" title="성형기 기준전력 100kW와 가동시간으로 계산한 참고값입니다.">?</span></div><div class="metric-value" id="kpi-energy">0.030<span>kWh/개</span></div><div class="metric-foot"><span class="metric-icon violet">ϟ</span>전력계가 없어 계산한 참고값</div></article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel trend-panel">
+              <div class="panel-header"><div><h2>월별 첫 검사 불량률</h2><p>첫 검사에서 불량으로 나온 수량 ÷ 전체 생산량</p></div><span class="mini-legend"><i></i>불량률</span></div>
+              <div class="chart-wrap" id="chart-wrap" aria-label="월별 첫 검사 불량률 차트"></div>
+              <div class="chart-note"><span class="note-dot"></span>그래프의 숫자는 교육용 예시 자료로 계산했습니다.</div>
+            </section>
+            <section class="panel alert-panel">
+              <div class="panel-header"><div><h2>최근 경보</h2><p>성형 공정에서 살펴볼 내용</p></div><button class="link-button" data-go="alerts">경보 모두 보기</button></div>
+              <div id="recent-alerts" class="recent-alerts"></div>
+            </section>
+          </div>
+
+          <section class="panel machine-panel">
+            <div class="panel-header"><div><h2>설비 현황</h2><p>성형기 3대 · 실링기 4대</p></div><span class="updated-at">시연 환경</span></div>
+            <div id="machine-grid" class="machine-grid"></div>
+          </section>
+          <div class="notice-strip"><span>i</span><p><strong>교육용 예시:</strong> 화면 속 경보와 숫자는 실제 설비에서 가져온 값이 아닙니다. 전력은 100kW와 가동시간으로 계산한 추정값입니다.</p></div>
+        </section>
+
+        <section class="page" id="view-alerts">
+          <div class="page-heading"><div><div class="eyebrow">경보 확인 · 현장 조치</div><h1>경보와 조치</h1><p>경보 내용을 살펴보고, 현장에서 무엇을 했는지 남겨 주세요.</p></div><span class="demo-pill"><i></i> 교육용 경보</span></div>
+          <div id="alert-list" class="alert-list"></div>
+          <section class="panel response-panel"><div class="panel-header"><div><h2>조치 기록</h2><p>경보를 확인한 사람과 현장 대응을 남깁니다.</p></div></div><div id="action-history" class="action-history"></div></section>
+        </section>
+
+        <section class="page" id="view-lots">
+          <div class="page-heading"><div><div class="eyebrow">LOT 검사 기록</div><h1>LOT 검사</h1><p>LOT(생산 묶음)마다 첫 검사 결과를 남기고, 다시 검사한 결과는 따로 기록합니다.</p></div><button class="primary-button" id="open-inspection">＋ 검사 결과 남기기</button></div>
+          <section class="panel lot-panel"><div class="table-toolbar"><div><h2>생산 LOT</h2><p>교육용 예시로 한 달에 두 LOT씩 나눴습니다.</p></div><div class="table-search"><span>⌕</span><input id="lot-search" type="search" placeholder="LOT 번호나 설비 이름으로 찾기" aria-label="LOT 검색" /></div></div>
+            <div class="table-scroll"><table><thead><tr><th>LOT 번호</th><th>생산 월</th><th>설비</th><th>생산 수량</th><th>첫 검사 불량</th><th>첫 검사 불량률</th><th>기록 상태</th><th></th></tr></thead><tbody id="lot-rows"></tbody></table></div>
+          </section>
+          <div class="notice-strip"><span>i</span><p>첫 검사 결과는 LOT마다 한 번만 남길 수 있습니다. 다시 검사한 내용은 재검으로 따로 기록해 첫 검사 수치를 그대로 지킵니다.</p></div>
+        </section>
+
+        <footer class="app-footer"><span>D마스크 품질 알림 · 교육용 시제품</span><span>데이터는 이 브라우저에만 저장됩니다. <button id="reset-demo" class="reset-button">시연 데이터 초기화</button></span></footer>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <dialog id="inspection-dialog" class="modal"><form id="inspection-form" method="dialog"><div class="modal-header"><div><div class="eyebrow">LOT 검사</div><h2>검사 결과 남기기</h2></div><button class="icon-button" type="button" data-close="inspection-dialog" aria-label="닫기">×</button></div><label>어느 LOT를 검사했나요?<select id="inspection-lot" required></select></label><div class="form-row"><label>생산량<input name="produced" type="number" min="1" required /></label><label>양품 수량<input name="good" type="number" min="0" required /></label><label>불량 수량<input name="defect" type="number" min="0" required /></label></div><div class="form-row"><label>불량 유형<select name="defectType"><option>치수</option><option>주름</option><option>접합</option><option>외관</option><option>기타</option></select></label><label>검사한 사람<input name="inspector" required placeholder="이름" /></label></div><label class="check-label"><input name="firstDecision" type="checkbox" checked /> 첫 검사 결과로 기록합니다.</label><p class="form-hint">양품과 불량을 더한 값이 생산량과 같아야 저장할 수 있어요.</p><div class="form-error" id="inspection-error"></div><div class="modal-actions"><button type="button" class="secondary-button" data-close="inspection-dialog">취소</button><button type="submit" class="primary-button">결과 남기기</button></div></form></dialog>
+    <dialog id="action-dialog" class="modal"><form id="action-form" method="dialog"><div class="modal-header"><div><div class="eyebrow">현장 조치</div><h2>현장 조치 남기기</h2></div><button class="icon-button" type="button" data-close="action-dialog" aria-label="닫기">×</button></div><input type="hidden" name="alertId" /><label>조치한 사람<input name="operator" required placeholder="이름" /></label><label>어떻게 대응했나요?<select name="actionType" required><option value="">조치를 골라 주세요</option><option>설비 점검</option><option>조건 조정</option><option>LOT 보류</option><option>관리자 호출</option><option>기타</option></select></label><label>확인한 내용이나 다음 근무자에게 전할 말<textarea name="note" rows="3" placeholder="점검한 내용과 인계할 내용을 적어 주세요."></textarea></label><div class="form-error" id="action-error"></div><div class="modal-actions"><button type="button" class="secondary-button" data-close="action-dialog">취소</button><button type="submit" class="primary-button">조치 내용 남기기</button></div></form></dialog>
+    <dialog id="lot-detail-dialog" class="modal"><div id="lot-detail-content"></div></dialog>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
+
